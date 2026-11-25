@@ -89,6 +89,8 @@ Saya menyiapkan basis proyek dan menentukan field portofolio. Dalam pengembangan
 
 **Alat:** Codex (OpenAI).
 
+Identitas dan konteks portofolio saya berasal dari proyek Django yang sudah tersedia.
+
 **Prompt pengguna:** "https://pbp.cs.ui.ac.id/tutorial/tutorial-8.html selesaikan sesuai tutorial berikut dan tambahannya jika ada".
 
 **Bantuan AI:** membaca panduan dan konteks proyek Django, menyiapkan SDK serta proyek Flutter terpisah, menulis halaman menu dan kartu profil/aksi, menambahkan pengujian, serta menyusun draf dokumentasi dan jawaban reflektif. Identitas dan konteks portofolio mengacu pada proyek pengguna.
@@ -110,6 +112,8 @@ Saya menyiapkan basis proyek dan menentukan field portofolio. Dalam pengembangan
 **Alat:** Codex (OpenAI).
 
 **Kontribusi saya:** basis proyek, pemilihan field, pengujian aplikasi, perbaikan kode, dan pemahaman README sebagaimana dijelaskan pada deklarasi umum proyek.
+
+Saya menggunakan aplikasi Tutorial 08 sebagai dasar Tugas 7. Halaman profil dan kartu aksi sudah tersedia saat diperiksa.
 
 **Prompt pengguna:** `https://pbp.cs.ui.ac.id/assignments/individual/tugas-7.html selesain ya. yg push saya aja`.
 
@@ -159,6 +163,8 @@ Implementasi mengikuti [Tutorial 09 resmi](https://pbp.cs.ui.ac.id/tutorial/tuto
 **Alat:** Codex (OpenAI).
 
 **Kontribusi saya:** basis proyek, pemilihan field, pengujian aplikasi, perbaikan kode, dan pemahaman README sebagaimana dijelaskan pada deklarasi umum proyek.
+
+Saya melanjutkan menu dan kartu aksi dari tutorial sebelumnya.
 
 **Prompt pengguna:** "https://pbp.cs.ui.ac.id/ selesaikan tutorial 9. commitnya saya sendiri aja. tapi kasih saya commandnya biar saya tinggal commit terus kumpulin".
 
@@ -228,6 +234,8 @@ Aturan mengacu ke `main/models.py` dan `main/forms.py` pada repo Django `myporto
 
 **Alat:** Codex (OpenAI).
 
+Saya menggunakan navigasi Tutorial 09 dan model Experience dari backend Django sebagai dasar Tugas 8.
+
 **Prompt pengguna:** "https://pbp.cs.ui.ac.id/ selesain individual assignment 8 sesuai panduan web. dan biarkan saya yang commit. paling cariin link commitnya aja."
 
 **Bantuan AI:** memeriksa panduan dan model/form Django lokal, menulis form Experience beserta navigasi, menambahkan tes otomatis, menyusun draf empat jawaban reflektif, serta menjalankan analisis, tes, dan build web.
@@ -268,4 +276,4 @@ Gunakan `flutter run` pada emulator Android atau `flutter run -d chrome --dart-d
 Daftar proyek dapat dibaca oleh tamu. Penambahan proyek membutuhkan akun pemilik portofolio.
 Atur variabel repositori GitHub `API_BASE_URL` untuk mengarahkan APK CI ke backend deployment.
 
-Implementasi dibantu OpenAI Codex dan mengacu pada [Tutorial 10 PBP Fasilkom UI](https://pbp.cs.ui.ac.id/tutorial/tutorial-10.html).
+Saya melanjutkan proyek Flutter dan Django yang sudah memiliki menu, formulir, model, serta API proyek. Prompt saya adalah `https://pbp.cs.ui.ac.id/ selesaikan tutorial 10`. Codex menambahkan integrasi API, autentikasi token, dan workflow APK, lalu menguji perubahan pada kedua proyek. Panduan pengerjaan tersedia di [Tutorial 10 PBP Fasilkom UI](https://pbp.cs.ui.ac.id/tutorial/tutorial-10.html).
