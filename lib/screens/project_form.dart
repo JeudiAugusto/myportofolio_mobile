@@ -1,3 +1,9 @@
+import '../services/auth_guard.dart';
+import '../services/api_client.dart';
+import '../services/auth_state.dart';
+import '../models/project.dart';
+
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
@@ -16,6 +22,9 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
   String _technologies = '';
   String _projectLink = '';
 
+  bool _saving = false;
+  String _role = '';
+  int _year = 0;
   static const _categories = [
     'Web Development',
     'Mobile Development',
@@ -28,6 +37,47 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
     if (!_formKey.currentState!.validate()) return;
     _formKey.currentState!.save();
     FocusScope.of(context).unfocus();
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      if (!await ensureLoggedIn(context) || !mounted) return;
+      final auth = context.read<AuthState>();
+      await context.read<ApiClient>().createProject(
+        Project(
+          title: _projectName,
+          description: _description,
+          technologies: _technologies,
+          year: _year,
+          role: _role,
+          focus: _category,
+          repositoryUrl: _projectLink.isEmpty ? null : _projectLink,
+        ),
+        token: auth.token!,
+      );
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      if (e.statusCode == 401) context.read<AuthState>().clear();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.statusCode == 401
+                ? 'Sesi berakhir. Silakan login kembali.'
+                : 'Gagal menyimpan (${e.statusCode}): ${e.message}',
+          ),
+        ),
+      );
+      return;
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Server tidak dapat dihubungi.')),
+        );
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+    if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -151,6 +201,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   _textField(
                     'Teknologi yang Digunakan',
                     (v) => _technologies = v?.trim() ?? '',
+                    requiredMessage: 'Masukkan teknologi proyek.',
                     hint: 'Contoh: Flutter, Django, Figma',
                   ),
                   _textField(
@@ -158,6 +209,25 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                     (v) => _projectLink = v?.trim() ?? '',
                     hint: 'URL Proyek (opsional)',
                     keyboardType: TextInputType.url,
+                  ),
+                  _textField(
+                    'Peran',
+                    (v) => _role = v!.trim(),
+                    requiredMessage: 'Masukkan peran Anda.',
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: TextFormField(
+                      decoration: const InputDecoration(
+                        labelText: 'Tahun',
+                        border: OutlineInputBorder(),
+                      ),
+                      keyboardType: TextInputType.number,
+                      validator: (v) => (int.tryParse(v ?? '') ?? 0) <= 0
+                          ? 'Masukkan tahun yang valid.'
+                          : null,
+                      onSaved: (v) => _year = int.parse(v!),
+                    ),
                   ),
                   Align(
                     alignment: Alignment.bottomCenter,
@@ -172,7 +242,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                               .colorScheme
                               .onPrimary,
                         ),
-                        onPressed: _submit,
+                        onPressed: _saving ? null : _submit,
                         child: const Text('Save'),
                       ),
                     ),

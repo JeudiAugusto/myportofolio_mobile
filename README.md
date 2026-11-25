@@ -258,3 +258,14 @@ Tautan final baru dapat ditentukan setelah commit dibuat. Folder `.vscode/` yang
 - `dart format --output=none --set-exit-if-changed lib test`: tidak ada perubahan format.
 - `git diff --check`: tidak ada masalah whitespace.
 - Pemeriksaan oleh Codex terbatas pada analisis, tes widget, dan build web; browser interaktif serta build Android/iOS tidak dijalankan pada sesi ini.
+
+
+## Tutorial 10
+
+Jalankan Django lokal dengan `python manage.py migrate` dan `python manage.py runserver`.
+Di proyek Flutter, jalankan `flutter pub get` lalu `dart run build_runner build`.
+Gunakan `flutter run` pada emulator Android atau `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000` pada Chrome.
+Daftar proyek dapat dibaca oleh tamu. Penambahan proyek membutuhkan akun pemilik portofolio.
+Atur variabel repositori GitHub `API_BASE_URL` untuk mengarahkan APK CI ke backend deployment.
+
+Implementasi dibantu OpenAI Codex dan mengacu pada [Tutorial 10 PBP Fasilkom UI](https://pbp.cs.ui.ac.id/tutorial/tutorial-10.html).

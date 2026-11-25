@@ -1,3 +1,6 @@
+import '../services/auth_guard.dart';
+import '../screens/project_list_screen.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
@@ -17,16 +20,29 @@ class ItemCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text('Kamu telah menekan tombol ${item.name}!'),
-                behavior: SnackBarBehavior.floating,
+        onTap: () async {
+          if (item.name == 'Tambah Experience' ||
+              item.name == 'Lihat Experience') {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text('Kamu telah menekan tombol ${item.name}!'),
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+          }
+          if (item.name == 'Lihat Proyek') {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const ProjectListScreen(),
               ),
             );
-          if (item.name == 'Tambah Proyek') {
+          } else if (item.name == 'Logout') {
+            await signOut(context);
+          } else if (item.name == 'Tambah Proyek') {
+            if (!await ensureLoggedIn(context) || !context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute<void>(

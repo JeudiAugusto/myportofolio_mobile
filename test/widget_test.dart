@@ -43,7 +43,12 @@ void main() {
       await tester.tap(find.text(item.name));
       await tester.pumpAndSettle();
       expect(
-        find.text('Kamu telah menekan tombol ${item.name}!'),
+        find.text(switch (item.name) {
+          'Logout' => 'Anda sudah keluar.',
+          'Tambah Proyek' => 'Username',
+          'Lihat Proyek' => 'Achievements: Projects',
+          _ => 'Kamu telah menekan tombol ${item.name}!',
+        }),
         findsOneWidget,
       );
     });
@@ -64,7 +69,7 @@ void main() {
       await tester.ensureVisible(find.text('Logout'));
       await tester.tap(find.text('Logout'));
       await tester.pumpAndSettle();
-      expect(find.text('Kamu telah menekan tombol Logout!'), findsOneWidget);
+      expect(find.text('Anda sudah keluar.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

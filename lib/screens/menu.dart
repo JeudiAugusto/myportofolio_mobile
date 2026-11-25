@@ -102,7 +102,7 @@ class MyHomePage extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     const Text(
-                      'Tutorial 09 · Navigation & Forms',
+                      'Tutorial 10 - Integrasi Django',
                       textAlign: TextAlign.center,
                     ),
                   ],

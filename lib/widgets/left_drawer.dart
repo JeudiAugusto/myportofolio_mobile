@@ -1,3 +1,8 @@
+import '../services/auth_guard.dart';
+import '../screens/project_list_screen.dart';
+import '../services/auth_state.dart';
+
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
@@ -48,9 +53,33 @@ class LeftDrawer extends StatelessWidget {
           onTap: () => _navigate(context, const MyHomePage()),
         ),
         ListTile(
+          title: const Text('Lihat Proyek'),
+          leading: const Icon(Icons.folder_outlined),
+          onTap: () => _navigate(context, const ProjectListScreen()),
+        ),
+        ListTile(
+          title: Text(
+            context.watch<AuthState?>()?.isLoggedIn == true
+                ? 'Logout'
+                : 'Login',
+          ),
+          onTap: () async {
+            if (context.read<AuthState>().isLoggedIn) {
+              await signOut(context);
+            } else {
+              await ensureLoggedIn(context);
+            }
+            if (context.mounted) Navigator.pop(context);
+          },
+        ),
+        ListTile(
           leading: const Icon(Icons.add_circle_outline),
           title: const Text('Add Project'),
-          onTap: () => _navigate(context, const ProjectFormPage()),
+          onTap: () async {
+            if (await ensureLoggedIn(context) && context.mounted) {
+              _navigate(context, const ProjectFormPage());
+            }
+          },
         ),
         ListTile(
           leading: const Icon(Icons.work_history_outlined),
