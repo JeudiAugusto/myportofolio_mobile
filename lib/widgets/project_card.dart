@@ -1,3 +1,4 @@
+import '../screens/experience_list_screen.dart';
 import '../services/auth_guard.dart';
 import '../screens/project_list_screen.dart';
 
@@ -21,16 +22,14 @@ class ItemCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () async {
-          if (item.name == 'Tambah Experience' ||
-              item.name == 'Lihat Experience') {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text('Kamu telah menekan tombol ${item.name}!'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
+          if (item.name == 'Lihat Experience') {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const ExperienceListScreen(),
+              ),
+            );
+            return;
           }
           if (item.name == 'Lihat Proyek') {
             Navigator.push(
@@ -50,6 +49,7 @@ class ItemCard extends StatelessWidget {
               ),
             );
           } else if (item.name == 'Tambah Experience') {
+            if (!await ensureLoggedIn(context) || !context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute<void>(

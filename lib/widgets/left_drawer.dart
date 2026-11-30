@@ -1,3 +1,4 @@
+import '../screens/experience_list_screen.dart';
 import '../services/auth_guard.dart';
 import '../screens/project_list_screen.dart';
 import '../services/auth_state.dart';
@@ -82,9 +83,18 @@ class LeftDrawer extends StatelessWidget {
           },
         ),
         ListTile(
+          title: const Text('Lihat Experience'),
+          leading: const Icon(Icons.work_outline),
+          onTap: () => _navigate(context, const ExperienceListScreen()),
+        ),
+        ListTile(
           leading: const Icon(Icons.work_history_outlined),
           title: const Text('Add Experience'),
-          onTap: () => _navigate(context, const ExperienceFormPage()),
+          onTap: () async {
+            if (await ensureLoggedIn(context) && context.mounted) {
+              _navigate(context, const ExperienceFormPage());
+            }
+          },
         ),
       ],
     ),

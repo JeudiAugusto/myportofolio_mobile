@@ -47,7 +47,8 @@ void main() {
           'Logout' => 'Anda sudah keluar.',
           'Tambah Proyek' => 'Username',
           'Lihat Proyek' => 'Achievements: Projects',
-          _ => 'Kamu telah menekan tombol ${item.name}!',
+          'Lihat Experience' => 'Daftar Experience',
+          _ => 'Username',
         }),
         findsOneWidget,
       );

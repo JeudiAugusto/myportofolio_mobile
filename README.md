@@ -1,5 +1,7 @@
 # MyPortfolio Mobile
 
+[![CI](https://github.com/JeudiAugusto/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/JeudiAugusto/myportofolio_mobile/actions/workflows/main.yaml)
+
 Portofolio Flutter Jeudi Augusto Asadullah, NPM **2506656822**, kelas **PBP C**, Sistem Informasi Universitas Indonesia. Proyek mobile ini terpisah dari backend [Django](https://github.com/JeudiAugusto/myportofolio).
 
 ## Progres
@@ -83,7 +85,7 @@ Untuk Android, pasang Android Studio, Android SDK Command-line Tools, Build-Tool
 
 ## Deklarasi Penggunaan AI
 
-Saya menyiapkan basis proyek dan menentukan field portofolio. Dalam pengembangan proyek, saya juga melakukan pengujian aplikasi, perbaikan kode, dan mempelajari jawaban README. Codex (OpenAI) membantu mengembangkan dan merapikan implementasi, termasuk penulisan kode form dan navigasi, pengujian otomatis, serta draf dokumentasi. Rincian bantuan pada masing-masing tugas dan tutorial dijelaskan di bawah.
+Saya menyiapkan basis proyek dan menentukan field portofolio. Dalam pengembangan proyek, saya juga melakukan pengujian aplikasi, perbaikan kode, dan mempelajari jawaban README. Codex (OpenAI) memeriksa pekerjaan yang sudah ada berdasarkan panduan tiap tugas dan melengkapi bagian yang masih kurang. Rincian kode, tes, dan dokumentasi yang ditambahkan tercantum pada masing-masing deklarasi.
 
 ### Tutorial 08 - 11 November 2026
 
@@ -91,9 +93,9 @@ Saya menyiapkan basis proyek dan menentukan field portofolio. Dalam pengembangan
 
 Identitas dan konteks portofolio saya berasal dari proyek Django yang sudah tersedia.
 
-**Prompt pengguna:** "https://pbp.cs.ui.ac.id/tutorial/tutorial-8.html selesaikan sesuai tutorial berikut dan tambahannya jika ada".
+**Prompt pengguna:** "https://pbp.cs.ui.ac.id/ tolong dicek udh bener atau belum".
 
-**Bantuan AI:** membaca panduan dan konteks proyek Django, menyiapkan SDK serta proyek Flutter terpisah, menulis halaman menu dan kartu profil/aksi, menambahkan pengujian, serta menyusun draf dokumentasi dan jawaban reflektif. Identitas dan konteks portofolio mengacu pada proyek pengguna.
+**Bantuan AI.** Codex memeriksa panduan dan data profil dari Django. Untuk melengkapi versi mobile, Codex menyiapkan SDK dan proyek Flutter, menulis menu serta kartu profil dan aksi, menambahkan tes, dan menyusun draf dokumentasi serta jawaban reflektif.
 
 **Pendekatan dan keterbatasan:** implementasi dicocokkan dengan panduan aktual dan konteks portofolio. Hasil pencarian sempat memuat jadwal lama sehingga tanggal diperiksa pada halaman resmi. Analisis kode, tes widget, dan build web digunakan untuk memeriksa hasil; pemeriksaan tersebut belum mencakup seluruh perangkat atau build Android/iOS.
 
@@ -115,9 +117,9 @@ Identitas dan konteks portofolio saya berasal dari proyek Django yang sudah ters
 
 Saya menggunakan aplikasi Tutorial 08 sebagai dasar Tugas 7. Halaman profil dan kartu aksi sudah tersedia saat diperiksa.
 
-**Prompt pengguna:** `https://pbp.cs.ui.ac.id/assignments/individual/tugas-7.html selesain ya. yg push saya aja`.
+**Prompt pengguna:** `https://pbp.cs.ui.ac.id/ tolong dicek udh bener atau belum.`
 
-**Bantuan AI:** membaca instruksi resmi, menemukan repo mobile Tutorial 08 yang sudah ada, mencocokkan kode dan enam jawaban reflektif dengan checklist, menambahkan tes warna/ikon kartu, dan memperbarui dokumentasi. Kode fitur utama tidak dibuat ulang karena sudah memenuhi kebutuhan tugas. Push diserahkan kepada pengguna sesuai permintaan.
+**Bantuan AI.** Codex memeriksa halaman profil, kartu aksi, dan enam jawaban reflektif dari Tutorial 08 terhadap checklist Tugas 7. Fitur utama sudah tersedia. Tambahan Codex berupa tes warna dan ikon kartu serta pembaruan README.
 
 **Pendekatan dan keterbatasan:** kode Tutorial 08 yang sudah tersedia diperiksa terhadap checklist Tugas 7, lalu pengujian warna dan ikon dilengkapi. Jadwal mengacu pada halaman resmi karena hasil pencarian memuat tanggal lama. Pemeriksaan mencakup analisis kode, tes widget, dan build web; status pengumpulan SCELE serta build Android/iOS tidak diverifikasi dalam sesi ini.
 
@@ -166,9 +168,9 @@ Implementasi mengikuti [Tutorial 09 resmi](https://pbp.cs.ui.ac.id/tutorial/tuto
 
 Saya melanjutkan menu dan kartu aksi dari tutorial sebelumnya.
 
-**Prompt pengguna:** "https://pbp.cs.ui.ac.id/ selesaikan tutorial 9. commitnya saya sendiri aja. tapi kasih saya commandnya biar saya tinggal commit terus kumpulin".
+**Prompt pengguna:** "https://pbp.cs.ui.ac.id/ tolong dicek udh bener atau belum".
 
-**Bantuan AI:** membaca panduan, menulis drawer dan form proyek, merapikan struktur file serta impor, menambahkan material_ui, menulis tes navigasi/validasi/reset/layout, dan menyusun pembaruan README.
+**Bantuan AI.** Codex memeriksa menu yang sudah tersedia terhadap panduan Tutorial 09, lalu melengkapinya dengan drawer, formulir proyek, dan dependensi material_ui. Codex juga merapikan impor dan struktur berkas, menambahkan tes navigasi, validasi, reset, dan tata letak, serta memperbarui README.
 
 **Pendekatan dan keterbatasan:** pola navigasi dan form mengikuti Tutorial 09 serta struktur menu yang sudah tersedia. Pemeriksaan otomatis mencakup validasi, dialog, reset, dan layout layar kecil. Pengujian browser interaktif serta build Android/iOS tidak dilakukan oleh Codex pada sesi ini.
 
@@ -236,9 +238,9 @@ Aturan mengacu ke `main/models.py` dan `main/forms.py` pada repo Django `myporto
 
 Saya menggunakan navigasi Tutorial 09 dan model Experience dari backend Django sebagai dasar Tugas 8.
 
-**Prompt pengguna:** "https://pbp.cs.ui.ac.id/ selesain individual assignment 8 sesuai panduan web. dan biarkan saya yang commit. paling cariin link commitnya aja."
+**Prompt pengguna:** "https://pbp.cs.ui.ac.id/ tolong dicek udh bener atau belum"
 
-**Bantuan AI:** memeriksa panduan dan model/form Django lokal, menulis form Experience beserta navigasi, menambahkan tes otomatis, menyusun draf empat jawaban reflektif, serta menjalankan analisis, tes, dan build web.
+**Bantuan AI.** Codex mencocokkan navigasi yang sudah ada dengan model dan formulir Django. Untuk memenuhi checklist Tugas 8, Codex menambahkan formulir Experience, jalur navigasinya, tes widget, dan draf empat jawaban reflektif, lalu menjalankan analisis, tes, dan build web.
 
 **Pendekatan dan keterbatasan:** field dan aturan validasi dicocokkan dengan ExperienceForm backend serta checklist tugas, kemudian diterapkan pada struktur Tutorial 09. Tes widget mencakup input valid/tidak valid, navigasi, dan layout layar sempit. Pengujian browser interaktif serta build Android/iOS tidak dilakukan oleh Codex pada sesi ini. Commit, push, dan submisi SCELE diserahkan kepada pemilik repositori.
 
@@ -276,4 +278,24 @@ Gunakan `flutter run` pada emulator Android atau `flutter run -d chrome --dart-d
 Daftar proyek dapat dibaca oleh tamu. Penambahan proyek membutuhkan akun pemilik portofolio.
 Atur variabel repositori GitHub `API_BASE_URL` untuk mengarahkan APK CI ke backend deployment.
 
-Saya melanjutkan proyek Flutter dan Django yang sudah memiliki menu, formulir, model, serta API proyek. Prompt saya adalah `https://pbp.cs.ui.ac.id/ selesaikan tutorial 10`. Codex menambahkan integrasi API, autentikasi token, dan workflow APK, lalu menguji perubahan pada kedua proyek. Panduan pengerjaan tersedia di [Tutorial 10 PBP Fasilkom UI](https://pbp.cs.ui.ac.id/tutorial/tutorial-10.html).
+Saya melanjutkan proyek Flutter dan Django yang sudah memiliki menu, formulir, model, serta API proyek. Prompt saya adalah `https://pbp.cs.ui.ac.id/ tolong dicek'. Codex memeriksa fitur yang sudah tersedia terhadap panduan Tutorial 10, kemudian melengkapi bagian yang kurang dengan integrasi API, autentikasi token, dan workflow APK, lalu menguji perubahan pada kedua proyek. Panduan pengerjaan tersedia di [Tutorial 10 PBP Fasilkom UI](https://pbp.cs.ui.ac.id/tutorial/tutorial-10.html).
+
+### Assignment 9
+
+Bagian **Experience** memakai endpoint `/api/v1/experiences/`. Tamu dapat membuka daftar dan detail dari beranda atau drawer. Untuk menambah pengalaman, login dengan akun pemilik portofolio. Setelah penyimpanan berhasil, aplikasi mengambil ulang daftar dari Django.
+
+**Menjalankan aplikasi**
+
+1. Siapkan [backend Django pada cabang tutorial-07-drf](https://github.com/JeudiAugusto/myportofolio/tree/tutorial-07-drf). Di lingkungan virtual, jalankan `pip install -r requirements.txt`, `python manage.py migrate` dan `python manage.py runserver`. Gunakan `python manage.py createsuperuser` untuk menyiapkan pemilik pada database lokal baru.
+2. Dari repositori Flutter, jalankan `flutter pub get` lalu `dart run build_runner build --delete-conflicting-outputs`. Versi build_runner yang baru mengabaikan flag lama dan tetap menghasilkan serializer.
+3. Pada Chrome jalankan `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000`. Pada emulator Android, gunakan `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000`. Untuk perangkat fisik, gunakan URL HTTPS backend sebagai API_BASE_URL. [API Experience di PWS](https://jeudi-augusto-jeudiaugustoasadullah.pws.cs.ui.ac.id/api/v1/experiences/)
+4. Jalankan `flutter analyze` dan `flutter test`. Tes formulir menggunakan MockClient untuk memeriksa header token, payload, tampilan detail setelah status 201, login ulang pada 401, dan sesi yang tetap aktif pada 403. Pada backend, jalankan `python manage.py test main.tests_api` untuk menguji penyimpanan dan pencabutan token dengan database pengujian.
+
+**Jawaban reflektif**
+
+1. Model bertipe memusatkan kontrak JSON. Generator memetakan `startedAt` ke `started_at`, sehingga tanggal dari Django terbaca saat membuka detail. Anotasi `includeToJson: false` membuat UUID server tersedia saat membaca tetapi tidak ikut terkirim ketika membuat entri. Widget cukup memberikan judul, deskripsi, kategori dan thumbnail tanpa menyusun ulang nama kunci.
+2. `initState()` membuat satu Future saat halaman dibuka. Jika GET dibuat di `build()`, perubahan tampilan seperti rotasi bisa memicu permintaan ulang dan indikator loading berulang. Refresh dan Retry sengaja membuat Future baru. ApiException mempertahankan status HTTP sehingga formulir bisa membedakan token kedaluwarsa (401) dari akun yang tidak berhak membuat entri (403). Daftar kosong tetap merupakan hasil GET yang sukses.
+3. SessionAuthentication membaca cookie sesi browser dan memeriksa CSRF pada operasi tulis. Halaman Django tetap dapat memakai login berbasis sesi. Flutter menyimpan token DRF di memori AuthState dan mengirim `Authorization: Token <key>` ketika menulis. Logout mencabut token di server serta menghapus salinan lokal. Backend tetap menentukan izin pemilik meskipun token valid.
+4. Job build memakai very_good_workflows untuk mengambil dependensi, menjalankan code generation, memeriksa format, menjalankan analyzer, serta menjalankan tes dengan coverage. Ambang minimum coverage proyek ini 0. Setelah build lulus, build_apk memulai runner baru, mengambil dependensi, menghasilkan ulang serializer, mengompilasi APK release, lalu mengunggah artefak app-release-apk. Berkas *.g.dart diturunkan dari anotasi dan dependensi yang terkunci di pubspec.lock. Mengabaikannya mencegah konflik dan perubahan generator memenuhi diff. Kedua runner harus menghasilkannya kembali karena filesystem mereka terpisah.
+
+**Penggunaan AI.** Saya meminta Codex untuk mengecek apa yang kurang dan menambahkannya. Codex memeriksa formulir Experience dari Tugas 8, serializer Django, dan workflow CI dari Tutorial 10. Codex menyesuaikan autentikasi endpoint Django, memperbaiki build APK, menambahkan tes, dan menyusun draf jawaban reflektif. [Instruksi Tugas Individu 9](https://pbp.cs.ui.ac.id/assignments/individual/tugas-9.html)

@@ -1,3 +1,10 @@
+import '../models/experience.dart';
+import '../services/api_client.dart';
+import '../services/auth_state.dart';
+import '../services/auth_guard.dart';
+import 'experience_list_screen.dart';
+
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 
@@ -31,34 +38,62 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     if (!_formKey.currentState!.validate()) return;
     _formKey.currentState!.save();
     FocusScope.of(context).unfocus();
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        scrollable: true,
-        title: const Text('Ringkasan Experience'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Nama Experience: $_title'),
-            Text('Deskripsi: $_description'),
-            Text('Kategori: ${_categories[_category]}'),
-            Text(
-              'Path Thumbnail: ${_thumbnail.isEmpty ? "Tidak diisi" : _thumbnail}',
-            ),
-            const SizedBox(height: 16),
-            const Text('Pratinjau isian; belum disimpan ke database.'),
-          ],
+    if (_saving) return;
+    setState(() => _saving = true);
+    final auth = context.read<AuthState>();
+    final api = context.read<ApiClient>();
+    try {
+      if (!await ensureLoggedIn(context) || !mounted) return;
+      await api.createExperience(
+        Experience(
+          title: _title,
+          description: _description,
+          category: _category,
+          thumbnail: _thumbnail,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Tutup'),
+        token: auth.token!,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Experience berhasil disimpan.')),
+      );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(builder: (_) => const ExperienceListScreen()),
+      );
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      if (error.statusCode == 401) {
+        auth.clear();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sesi berakhir. Silakan login kembali.'),
           ),
-        ],
-      ),
-    );
+        );
+        await ensureLoggedIn(context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Gagal menyimpan (${error.statusCode}): ${error.message}',
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Tidak dapat terhubung ke server. Coba lagi.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
+
+  bool _saving = false;
 
   Widget _textField({
     required String label,
@@ -163,7 +198,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                       backgroundColor: Theme.of(context).colorScheme.primary,
                       foregroundColor: Theme.of(context).colorScheme.onPrimary,
                     ),
-                    onPressed: _submit,
+                    onPressed: _saving ? null : _submit,
                     child: const Text('Simpan'),
                   ),
                 ],

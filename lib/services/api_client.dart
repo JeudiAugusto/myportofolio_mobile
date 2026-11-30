@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../models/experience.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
 import 'package:myportofolio_mobile/models/project.dart';
@@ -44,6 +46,27 @@ class ApiClient {
   }) async {
     final response = await _post('/projects/', project.toJson(), token);
     return Project.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  Future<List<Experience>> getExperiences() async {
+    final response = await _client.get(
+      _uri('/api/v1/experiences/'),
+      headers: const {'Accept': 'application/json'},
+    );
+    _ensureSuccess(response);
+    return (jsonDecode(utf8.decode(response.bodyBytes)) as List)
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<Experience> createExperience(
+    Experience experience, {
+    required String token,
+  }) async {
+    final response = await _post('/experiences/', experience.toJson(), token);
+    return Experience.fromJson(
+      jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+    );
   }
 
   Future<String> obtainToken(String username, String password) async {
